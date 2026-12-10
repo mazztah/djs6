@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Play, Square, Disc3, AudioLines, Radio, Download, Sun, Moon, AlertTriangle, Save, Trash2, Plus, ChevronUp, ChevronDown, Maximize2, Minimize2, X, GripVertical, SlidersHorizontal, Sparkles, Info } from 'lucide-react';
+import DynamicBackground from './DynamicBackground';
 type Track = { n:string; b:number; k:string; s:string; h:string; bs:string; r:number; c:number[]; cl?:1; w?:OscillatorType; key:string };
 type DeckAudio = { buf:AudioBuffer|null; src:AudioBufferSourceNode|null; play:boolean; off:number; t0:number; r:number; base:number; ang:number; trim:GainNode|null; lo:BiquadFilterNode|null; mid:BiquadFilterNode|null; hi:BiquadFilterNode|null; fl:BiquadFilterNode|null; fad:GainNode|null; xg:GainNode|null; meter:AnalyserNode|null; peaks:number[]; cue:GainNode|null; fxSend:GainNode|null };
 type SynthParams = { wave:OscillatorType; wave2:OscillatorType; wave3:OscillatorType; cut:number; res:number; env:number; a:number; d:number; s:number; r:number; det:number; det2:number; det3:number; mix:number; mix3:number; sub:number; oct:number; lfoR:number; lfoD:number; vol:number; glide:number; filterType:BiquadFilterType; unison:number };
@@ -614,7 +615,8 @@ export default function App(){
   }
   const autoPoints = autoBars===4?'0,60 20,40 40,55 60,20 80,45 100,10':autoBars===8?'0,60 12,45 25,55 37,30 50,50 62,20 75,40 87,15 100,5':'0,60 6,50 12,55 18,40 25,45 31,30 37,50 43,25 50,40 56,20 62,35 68,15 75,30 81,10 87,25 93,12 100,5';
   return (
-    <div data-safe-area-inset-root data-theme={theme} style={{boxSizing:'border-box',paddingTop:'var(--safe-area-inset-top)',minHeight:'100dvh',width:'100%',maxWidth:3840,margin:'0 auto',background:'var(--bg)',['--kick' as any]: beatOn?1:0}} className="overflow-x-clip">
+    <div data-safe-area-inset-root data-theme={theme} style={{boxSizing:'border-box',paddingTop:'var(--safe-area-inset-top)',minHeight:'100dvh',width:'100%',maxWidth:3840,margin:'0 auto',background:'transparent',position:'relative',isolation:'isolate',['--kick' as any]: beatOn?1:0}} className="overflow-x-clip">
+      <DynamicBackground theme={theme} />
       <header className="topbar" data-safe-area-sticky-top style={{top:'var(--safe-area-inset-top)'}} title="DJ NOTFALL-STUDIO">
         <div style={{display:'flex',alignItems:'center',gap:12,minWidth:0}}>
           <div style={{background:'linear-gradient(180deg,#ffe98a,#d4af37)',color:'#1a1200',borderRadius:8,padding:'6px 10px',fontFamily:'Orbitron',fontWeight:800,fontSize:12,letterSpacing:1,whiteSpace:'nowrap'}}>⚠ NOTFALL</div>
